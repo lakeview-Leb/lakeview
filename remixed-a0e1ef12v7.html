@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakeview Guesthouse — باب مارع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8935a;
+    --gold-light: #d4b483;
+    --dark: #2c3e2d;
+    --dark2: #243325;
+    --dark3: #1e2b1f;
+    --cream: #f5efe6;
+    --cream2: #ede4d6;
+    --text-muted: #a8b8a0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--dark); color:var(--cream); font-family:'Tajawal',sans-serif; overflow-x:hidden; }
+
+  /* HERO */
+  .hero { min-height:100vh; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,147,90,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(100,160,100,0.1) 0%, transparent 50%),
+      linear-gradient(180deg,#1e2b1f 0%,#2c3e2d 40%,#243325 100%);
+  }
+  .hero-bg::before { content:''; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8935a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity:0.6; }
+  .hero-ornament { position:absolute; width:600px; height:600px; border:1px solid rgba(184,147,90,0.1); border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); animation:rotate 40s linear infinite; }
+  .hero-ornament::after { content:''; position:absolute; inset:40px; border:1px solid rgba(100,160,100,0.08); border-radius:50%; }
+  @keyframes rotate { from{transform:translate(-50%,-50%) rotate(0deg)} to{transform:translate(-50%,-50%) rotate(360deg)} }
+  .hero-content { position:relative; z-index:2; }
+  .location-tag { display:inline-flex; align-items:center; gap:0.5rem; font-size:0.75rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; border:1px solid rgba(184,147,90,0.35); padding:0.4rem 1.2rem; border-radius:50px; margin-bottom:1.5rem; animation:fadeUp 1s ease 0.2s both; }
+  .hero-brand { margin-bottom:1.5rem; animation:fadeUp 1s ease 0.3s both; }
+  .hero-brand-en { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,5vw,3rem); font-weight:400; color:var(--gold); letter-spacing:0.08em; }
+  .hero-brand-ar { font-family:'Tajawal',sans-serif; font-size:clamp(1rem,3vw,1.4rem); font-weight:300; color:var(--cream2); letter-spacing:0.15em; margin-top:0.2rem; }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,7rem); font-weight:300; line-height:1; letter-spacing:-0.02em; color:var(--cream); margin-bottom:0.5rem; animation:fadeUp 1s ease 0.4s both; }
+  .hero-title span { color:var(--gold); font-style:italic; }
+  .hero-subtitle { font-size:1rem; font-weight:300; color:var(--text-muted); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1.5rem; animation:fadeUp 1s ease 0.6s both; }
+  .opening-banner { display:inline-flex; align-items:center; gap:0.8rem; background:linear-gradient(135deg,rgba(184,147,90,0.15),rgba(184,147,90,0.05)); border:1px solid rgba(184,147,90,0.4); padding:0.7rem 1.8rem; border-radius:4px; margin-bottom:2rem; animation:fadeUp 1s ease 0.7s both; }
+  .opening-banner-text { font-size:0.85rem; color:var(--cream); }
+  .opening-banner-text strong { color:var(--gold); }
+  .hero-stats { display:flex; gap:3rem; justify-content:center; flex-wrap:wrap; animation:fadeUp 1s ease 0.8s both; }
+  .hero-stat { text-align:center; }
+  .hero-stat-num { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:400; color:var(--gold); }
+  .hero-stat-label { font-size:0.7rem; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:0.2rem; }
+  .divider { width:1px; height:40px; background:rgba(184,147,90,0.25); margin:auto; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* PROMO BAR */
+  .promo-bar { background:linear-gradient(90deg,#1e2b10,#2e3f10,#1e2b10); border-top:1px solid rgba(184,147,90,0.3); border-bottom:1px solid rgba(184,147,90,0.3); padding:1rem 1.5rem; text-align:center; }
+  .promo-bar-inner { max-width:800px; margin:0 auto; }
+  .promo-badge { display:inline-block; background:var(--gold); color:#fff; font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.25rem 0.8rem; margin-bottom:0.5rem; border-radius:2px; }
+  .promo-text { font-size:0.95rem; color:var(--cream); }
+  .promo-text strong { color:var(--gold); font-size:1.1rem; }
+  .promo-sub { font-size:0.75rem; color:var(--text-muted); margin-top:0.3rem; }
+
+  /* SECTION */
+  section { padding:6rem 1.5rem; max-width:1000px; margin:0 auto; }
+  .section-label { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3.5rem); font-weight:300; line-height:1.1; color:var(--cream); margin-bottom:1.5rem; }
+  .gold-line { width:60px; height:1px; background:var(--gold); margin:1.5rem auto; }
+
+  /* CARDS */
+  .cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5px; background:rgba(184,147,90,0.12); border:1px solid rgba(184,147,90,0.12); margin-top:3rem; }
+  .card { background:var(--dark2); padding:2.5rem; position:relative; overflow:hidden; transition:background 0.4s ease; }
+  .card:hover { background:var(--dark3); }
+  .card::before { content:''; position:absolute; top:0; right:0; width:3px; height:0; background:var(--gold); transition:height 0.4s ease; }
+  .card:hover::before { height:100%; }
+  .card-badge { display:inline-block; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:#fff; background:var(--gold); padding:0.3rem 0.8rem; margin-bottom:1.5rem; border-radius:2px; }
+  .card-option { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:400; color:var(--cream); margin-bottom:0.3rem; }
+  .card-name { font-size:0.8rem; color:var(--gold); letter-spacing:0.1em; margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(184,147,90,0.15); }
+  .card-features { list-style:none; display:flex; flex-direction:column; gap:0.7rem; margin-bottom:2rem; }
+  .card-features li { font-size:0.88rem; color:var(--cream2); display:flex; align-items:flex-start; gap:0.6rem; line-height:1.5; }
+  .card-features li::before { content:'✦'; color:var(--gold); font-size:0.5rem; margin-top:0.35rem; flex-shrink:0; }
+  .capacity-tag { font-size:0.75rem; color:var(--text-muted); margin-bottom:1.5rem; }
+  .price-block { display:flex; gap:1.5rem; align-items:flex-end; flex-wrap:wrap; }
+  .price-item { text-align:center; }
+  .price-label { font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem; }
+  .price-amount { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:500; color:var(--gold); line-height:1; }
+  .price-amount sup { font-size:1rem; vertical-align:super; }
+  .price-separator { font-size:0.7rem; color:rgba(184,147,90,0.3); padding-bottom:0.5rem; }
+  .price-discounted { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:#7ecfa0; line-height:1; }
+  .availability-note { background:rgba(184,147,90,0.06); border:1px solid rgba(184,147,90,0.15); border-right:3px solid var(--gold); padding:1rem 1.5rem; font-size:0.82rem; color:var(--text-muted); margin-top:1rem; font-style:italic; }
+
+  /* WEEKLY */
+  .weekly-promo { background:linear-gradient(135deg,rgba(126,207,160,0.08),rgba(184,147,90,0.06)); border:1px solid rgba(126,207,160,0.25); padding:1.5rem 2rem; margin-top:2rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+  .weekly-text-title { font-size:0.95rem; color:#7ecfa0; font-weight:600; margin-bottom:0.3rem; }
+  .weekly-text-sub { font-size:0.82rem; color:var(--text-muted); line-height:1.5; }
+
+  /* AMENITIES */
+  .amenities-section { background:var(--dark3); padding:5rem 1.5rem; }
+  .amenities-inner { max-width:1000px; margin:0 auto; }
+  .amenities-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:2rem; margin-top:3rem; }
+  .amenity { text-align:center; padding:2rem 1rem; border:1px solid rgba(184,147,90,0.12); transition:border-color 0.3s ease,transform 0.3s ease; }
+  .amenity:hover { border-color:rgba(184,147,90,0.4); transform:translateY(-4px); }
+  .amenity-icon { font-size:1.8rem; margin-bottom:0.8rem; display:block; }
+  .amenity-name { font-size:0.8rem; color:var(--cream2); line-height:1.4; }
+
+  /* CHECKIN */
+  .checkin-section { max-width:1000px; margin:0 auto; padding:5rem 1.5rem; }
+  .checkin-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5px; background:rgba(184,147,90,0.12); margin-top:3rem; }
+  .checkin-card { background:var(--dark2); padding:2rem; text-align:center; }
+  .checkin-type { font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; }
+  .checkin-times { display:flex; gap:2rem; justify-content:center; }
+  .checkin-dir { font-size:0.65rem; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem; }
+  .checkin-time { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--cream); }
+
+  /* POLICY */
+  .policy-section { max-width:1000px; margin:0 auto; padding:0 1.5rem 5rem; }
+  .policy-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5px; background:rgba(184,147,90,0.12); margin-top:2.5rem; }
+  .policy-card { background:var(--dark2); padding:2rem; position:relative; overflow:hidden; }
+  .policy-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; }
+  .policy-card.green::after { background:#7ecfa0; }
+  .policy-card.yellow::after { background:#e6c84a; }
+  .policy-card.red::after { background:#e07070; }
+  .policy-days { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; line-height:1; margin-bottom:0.3rem; }
+  .policy-card.green .policy-days { color:#7ecfa0; }
+  .policy-card.yellow .policy-days { color:#e6c84a; }
+  .policy-card.red .policy-days { color:#e07070; }
+  .policy-days-label { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(184,147,90,0.1); }
+  .policy-result { font-size:0.9rem; color:var(--cream2); font-weight:500; margin-bottom:0.4rem; }
+  .policy-note { font-size:0.78rem; color:var(--text-muted); line-height:1.5; }
+
+  /* CTA / FORM */
+  .cta-section { background:linear-gradient(135deg,#1a2a1a 0%,#243324 50%,#1a2a1a 100%); padding:6rem 1.5rem; text-align:center; position:relative; overflow:hidden; }
+  .cta-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(184,147,90,0.1) 0%,transparent 70%); }
+  .cta-inner { position:relative; z-index:1; }
+  .cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,6vw,5rem); font-weight:300; color:var(--cream); margin-bottom:1rem; }
+  .cta-title em { color:var(--gold); font-style:italic; }
+  .cta-sub { font-size:0.9rem; color:var(--text-muted); margin-bottom:3rem; }
+  .form-input { width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(184,147,90,0.25); padding:0.85rem 1rem; color:var(--cream); font-family:'Tajawal',sans-serif; font-size:0.95rem; outline:none; transition:border-color 0.3s; border-radius:2px; }
+  .form-input:focus { border-color:rgba(184,147,90,0.7); }
+  select.form-input { background:#1e2b1f; appearance:none; }
+  .form-label { display:block; font-size:0.75rem; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; margin-bottom:0.5rem; }
+  .submit-btn { width:100%; background:var(--gold); color:#fff; padding:1rem; font-family:'Tajawal',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; border:2px solid var(--gold); cursor:pointer; transition:all 0.3s; border-radius:2px; }
+  .submit-btn:hover { background:transparent; color:var(--gold); }
+
+  /* FOOTER */
+  footer { background:var(--dark3); border-top:1px solid rgba(184,147,90,0.15); padding:2rem; text-align:center; font-size:0.75rem; color:var(--text-muted); letter-spacing:0.1em; }
+  .footer-link { color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; font-size:0.8rem; letter-spacing:0.1em; transition:opacity 0.3s; }
+  .footer-link:hover { opacity:0.7; }
+
+  @media(max-width:600px){
+    .hero-stats{gap:1.5rem}
+    .checkin-grid{grid-template-columns:1fr}
+    .hero-ornament{width:300px;height:300px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="location-tag">📍 باب مارع · صغبين · البقاع الغربي</div>
+    <div class="hero-brand">
+      <div class="hero-brand-en">Lakeview Guesthouse</div>
+      <div class="hero-brand-ar">ليك فيو غست هاوس</div>
+    </div>
+    <h1 class="hero-title">لحظات<br><span>لا تُنسى</span></h1>
+    <p class="hero-subtitle">شاليهات فاخرة بمسابح إنفينيتي خاصة</p>
+    <div class="opening-banner">
+      <span style="font-size:1.2rem;">🌿</span>
+      <div class="opening-banner-text">افتتاح الموسم <strong>١٥ أيار ٢٠٢٦</strong> — احجز مكانك الآن</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">980م</div><div class="hero-stat-label">ارتفاع عن سطح البحر</div></div>
+      <div class="divider"></div>
+      <div class="hero-stat"><div class="hero-stat-num">70 كم</div><div class="hero-stat-label">عن بيروت</div></div>
+      <div class="divider"></div>
+      <div class="hero-stat"><div class="hero-stat-num">10 كم</div><div class="hero-stat-label">عن شاتو كفريا</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="promo-bar-inner">
+    <div class="promo-badge">🎉 عرض افتتاح الموسم</div>
+    <div class="promo-text">من <strong>١٥ أيار</strong> حتى <strong>٢١ حزيران ٢٠٢٦</strong> — خصم <strong>٤٠٪</strong> على جميع الخيارات</div>
+    <div class="promo-sub">الأسعار المعروضة تعكس السعر الأصلي — الخصم يُطبَّق عند التأكيد</div>
+  </div>
+</div>
+
+<!-- CARDS -->
+<section>
+  <div class="section-label">خيارات الإقامة</div>
+  <h2 class="section-title">اختر<br>هروبك المثالي</h2>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-badge">الأوسع</div>
+      <div class="card-option">الخيار الأول</div>
+      <div class="card-name">مجمّع شاليهَين حصري</div>
+      <ul class="card-features">
+        <li>شاليهَين واسعَين — ٤ غرف نوم بالمجموع</li>
+        <li>مسبح إنفينيتي خاص</li>
+        <li>تراس واسع مشترك مع BBQ</li>
+        <li>مثالي للمجموعات الكبيرة</li>
+      </ul>
+      <div class="capacity-tag">👥 يستوعب حتى ١٢ شخصاً</div>
+      <div class="price-block">
+        <div class="price-item">
+          <div class="price-label">ويك داي</div>
+          <div class="price-amount"><sup>$</sup>270</div>
+          <div class="price-discounted"><sup style="font-size:0.7rem">$</sup>162 <span style="font-size:0.7rem;color:#7ecfa0">مع الخصم</span></div>
+        </div>
+        <div class="price-separator">|</div>
+        <div class="price-item">
+          <div class="price-label">ويك أند</div>
+          <div class="price-amount"><sup>$</sup>325</div>
+          <div class="price-discounted"><sup style="font-size:0.7rem">$</sup>195 <span style="font-size:0.7rem;color:#7ecfa0">مع الخصم</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">حسب التوفّر</div>
+      <div class="card-option">الخيار الثاني</div>
+      <div class="card-name">شاليه واحد واسع</div>
+      <ul class="card-features">
+        <li>غرفتا نوم فاخرتان</li>
+        <li>مسبح إنفينيتي خاص</li>
+        <li>نفس مواصفات الخيار الأول الفخمة</li>
+        <li>متاح فقط إذا الخيار الأول غير محجوز</li>
+      </ul>
+      <div class="capacity-tag">👥 مثالي لـ ٤ – ٦ أشخاص</div>
+      <div class="price-block">
+        <div class="price-item">
+          <div class="price-label">ويك داي</div>
+          <div class="price-amount"><sup>$</sup>200</div>
+          <div class="price-discounted"><sup style="font-size:0.7rem">$</sup>120 <span style="font-size:0.7rem;color:#7ecfa0">مع الخصم</span></div>
+        </div>
+        <div class="price-separator">|</div>
+        <div class="price-item">
+          <div class="price-label">ويك أند</div>
+          <div class="price-amount"><sup>$</sup>225</div>
+          <div class="price-discounted"><sup style="font-size:0.7rem">$</sup>135 <span style="font-size:0.7rem;color:#7ecfa0">مع الخصم</span></div>
+        </div>
+      </div>
+      <div class="availability-note">اسألونا عن التوفّر قبل الحجز</div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">الأكثر رومانسية</div>
+      <div class="card-option">الخيار الثالث</div>
+      <div class="card-name">شاليه ستوديو دافئ</div>
+      <ul class="card-features">
+        <li>غرفة نوم + حمام فاخر</li>
+        <li>مسبح إنفينيتي خاص مع فيو غروب الشمس</li>
+        <li>مطبخ وصالون أوبن بلان</li>
+      </ul>
+      <div class="capacity-tag">👥 مثالي لـ ٢ – ٤ أشخاص</div>
+      <div class="price-block">
+        <div class="price-item">
+          <div class="price-label">ويك داي</div>
+          <div class="price-amount"><sup>$</sup>150</div>
+          <div class="price-discounted"><sup style="font-size:0.7rem">$</sup>90 <span style="font-size:0.7rem;color:#7ecfa0">مع الخصم</span></div>
+        </div>
+        <div class="price-separator">|</div>
+        <div class="price-item">
+          <div class="price-label">ويك أند</div>
+          <div class="price-amount"><sup>$</sup>185</div>
+          <div class="price-discounted"><sup style="font-size:0.7rem">$</sup>111 <span style="font-size:0.7rem;color:#7ecfa0">مع الخصم</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="weekly-promo">
+    <div style="font-size:2rem;flex-shrink:0;">🗓</div>
+    <div>
+      <div class="weekly-text-title">خصم خاص للإقامات الأسبوعية وما فوق</div>
+      <div class="weekly-text-sub">هل تخطط للبقاء أكثر من أسبوع؟ تواصل معنا للحصول على سعر مخصّص ومميّز — كلما طالت إقامتك، كلما كان العرض أفضل.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<div class="amenities-section">
+  <div class="amenities-inner">
+    <div class="section-label" style="text-align:center">ما يميّزنا</div>
+    <h2 class="section-title" style="text-align:center">الخدمات<br>والمرافق</h2>
+    <div class="gold-line"></div>
+    <div class="amenities-grid">
+      <div class="amenity"><span class="amenity-icon">🏊</span><div class="amenity-name">مسبح إنفينيتي خاص لكل وحدة</div></div>
+      <div class="amenity"><span class="amenity-icon">🌅</span><div class="amenity-name">إطلالة على الطبيعة وغروب الشمس</div></div>
+      <div class="amenity"><span class="amenity-icon">🔥</span><div class="amenity-name">منقل شوي BBQ</div></div>
+      <div class="amenity"><span class="amenity-icon">⚡</span><div class="amenity-name">كهرباء ومياه ساخنة 24/7 بالطاقة الشمسية</div></div>
+      <div class="amenity"><span class="amenity-icon">❄️</span><div class="amenity-name">تكييف نهاراً وليلاً</div></div>
+      <div class="amenity"><span class="amenity-icon">📡</span><div class="amenity-name">واي فاي مجاني + Smart TV</div></div>
+      <div class="amenity"><span class="amenity-icon">🛁</span><div class="amenity-name">مناشف وبياضات فاخرة</div></div>
+      <div class="amenity"><span class="amenity-icon">🏔</span><div class="amenity-name">هواء نقي على ارتفاع ٩٨٠ متر</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKIN -->
+<div class="checkin-section">
+  <div class="section-label" style="text-align:center">تنظيم إقامتك</div>
+  <h2 class="section-title" style="text-align:center">تشيك إن<br>وتشيك آوت</h2>
+  <div class="gold-line"></div>
+  <div class="checkin-grid">
+    <div class="checkin-card">
+      <div class="checkin-type">✦ الخيار الثالث (ستوديو)</div>
+      <div class="checkin-times">
+        <div><div class="checkin-dir">وصول</div><div class="checkin-time">٣:٠٠ م</div></div>
+        <div><div class="checkin-dir">مغادرة</div><div class="checkin-time">١:٠٠ ظ</div></div>
+      </div>
+    </div>
+    <div class="checkin-card">
+      <div class="checkin-type">✦ الخيار الأول والثاني</div>
+      <div class="checkin-times">
+        <div><div class="checkin-dir">وصول</div><div class="checkin-time">٥:٠٠ م</div></div>
+        <div><div class="checkin-dir">مغادرة</div><div class="checkin-time">٣:٠٠ م</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REFUND POLICY -->
+<div class="policy-section">
+  <div class="section-label">حقوقك مضمونة</div>
+  <h2 class="section-title">سياسة<br>الاسترداد</h2>
+  <div class="policy-grid">
+    <div class="policy-card green">
+      <div class="policy-days">+٧</div>
+      <div class="policy-days-label">أيام قبل الوصول</div>
+      <div class="policy-result">✅ استرداد كامل ١٠٠٪</div>
+      <div class="policy-note">يُسترد المبلغ بالكامل دون أي رسوم</div>
+    </div>
+    <div class="policy-card yellow">
+      <div class="policy-days">٣ – ٧</div>
+      <div class="policy-days-label">أيام قبل الوصول</div>
+      <div class="policy-result">⚡ استرداد ٥٠٪ أو إعادة جدولة</div>
+      <div class="policy-note">يمكن إعادة الجدولة بدلاً من الاسترداد الجزئي</div>
+    </div>
+    <div class="policy-card red">
+      <div class="policy-days">-٢</div>
+      <div class="policy-days-label">أيام أو أقل قبل الوصول</div>
+      <div class="policy-result">❌ لا يوجد استرداد</div>
+      <div class="policy-note">الحجز غير قابل للاسترداد في حال الإلغاء المتأخر</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">احجز<br><em>إقامتك الآن</em></h2>
+    <p class="cta-sub">عبّي الفورم وراح يوصلنا طلبك فوراً على واتساب</p>
+
+    <div style="max-width:500px;margin:2.5rem auto 0;text-align:right;">
+      <div style="margin-bottom:1.2rem;">
+        <label class="form-label">الاسم الكامل</label>
+        <input id="bk-name" type="text" placeholder="مثال: أحمد الخوري" class="form-input">
+      </div>
+      <div style="margin-bottom:1.2rem;">
+        <label class="form-label">نوع الإقامة</label>
+        <select id="bk-option" class="form-input">
+          <option value="">اختر الخيار...</option>
+          <option value="الخيار الأول — مجمّع شاليهَين (حتى ١٢ شخص)">الخيار الأول — مجمّع شاليهَين (حتى ١٢ شخص)</option>
+          <option value="الخيار الثاني — شاليه واسع (حتى ٦ أشخاص)">الخيار الثاني — شاليه واسع (حتى ٦ أشخاص)</option>
+          <option value="الخيار الثالث — ستوديو (حتى ٤ أشخاص)">الخيار الثالث — ستوديو (حتى ٤ أشخاص)</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;">
+        <div>
+          <label class="form-label">تاريخ الوصول</label>
+          <input id="bk-checkin" type="date" class="form-input" style="color-scheme:dark;">
+        </div>
+        <div>
+          <label class="form-label">تاريخ المغادرة</label>
+          <input id="bk-checkout" type="date" class="form-input" style="color-scheme:dark;">
+        </div>
+      </div>
+      <div style="margin-bottom:1.2rem;">
+        <label class="form-label">عدد الأشخاص</label>
+        <input id="bk-guests" type="number" min="1" max="12" placeholder="مثال: 4" class="form-input">
+      </div>
+      <div style="margin-bottom:2rem;">
+        <label class="form-label">ملاحظات (اختياري)</label>
+        <textarea id="bk-notes" rows="3" placeholder="أي طلبات خاصة..." class="form-input" style="resize:none;"></textarea>
+      </div>
+      <div id="bk-error" style="display:none;color:#e07070;font-size:0.82rem;margin-bottom:1rem;text-align:center;"></div>
+      <button class="submit-btn" onclick="sendBooking()">إرسال الحجز عبر واتساب ←</button>
+      <div style="margin-top:1.5rem;padding:1rem;background:rgba(184,147,90,0.06);border:1px solid rgba(184,147,90,0.15);font-size:0.78rem;color:var(--text-muted);line-height:1.7;text-align:center;">
+        📋 يُرجى مراجعة سياسة الاسترداد قبل تأكيد حجزك<br>
+        🎉 إقامة أسبوع وأكثر؟ اذكر ذلك في الملاحظات للحصول على خصم خاص
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;justify-content:center;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.2rem;">
+    <a href="https://wa.me/96171891724" target="_blank" class="footer-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      واتساب
+    </a>
+    <span style="color:rgba(184,147,90,0.2);">|</span>
+    <a href="https://www.instagram.com/lakeview_guesthouse?igsh=dzJqNjJmZ3kxejVt" target="_blank" class="footer-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @lakeview_guesthouse
+    </a>
+    <span style="color:rgba(184,147,90,0.2);">|</span>
+    <a href="https://maps.app.goo.gl/D7y91pLMezCFvbAXA?g_st=ac" target="_blank" class="footer-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      الموقع على الخريطة
+    </a>
+  </div>
+  <div style="font-size:0.7rem;">باب مارع · صغبين · البقاع الغربي · لبنان</div>
+</footer>
+
+<script>
+function sendBooking() {
+  const name     = document.getElementById('bk-name').value.trim();
+  const option   = document.getElementById('bk-option').value;
+  const checkin  = document.getElementById('bk-checkin').value;
+  const checkout = document.getElementById('bk-checkout').value;
+  const guests   = document.getElementById('bk-guests').value.trim();
+  const notes    = document.getElementById('bk-notes').value.trim();
+  const errEl    = document.getElementById('bk-error');
+
+  if (!name || !option || !checkin || !checkout || !guests) {
+    errEl.textContent = '⚠️ يرجى تعبئة جميع الحقول المطلوبة';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (new Date(checkout) <= new Date(checkin)) {
+    errEl.textContent = '⚠️ تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const ci = new Date(checkin);
+  const inPromo = ci >= new Date('2026-05-15') && ci <= new Date('2026-06-21');
+
+  const msg =
+    `🏡 *طلب حجز — Lakeview Guesthouse*\n\n` +
+    `👤 الاسم: ${name}\n` +
+    `🛏 الخيار: ${option}\n` +
+    `📅 الوصول: ${checkin}\n` +
+    `📅 المغادرة: ${checkout}\n` +
+    `👥 عدد الأشخاص: ${guests}\n` +
+    (inPromo ? `🎉 ضمن فترة خصم الافتتاح ٤٠٪\n` : '') +
+    (notes ? `📝 ملاحظات: ${notes}\n` : '') +
+    `\n_تم الإرسال من الموقع الرسمي_`;
+
+  window.open(`https://wa.me/96171891724?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
